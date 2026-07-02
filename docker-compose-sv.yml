@@ -1,0 +1,37 @@
+services:
+  # Postgres - Database
+  database:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    container_name: postgresql
+    environment:
+      - "POSTGRES_USER=postgres"
+      - "POSTGRES_PASSWORD=simplenote"
+      - "POSTGRES_DB=simplenote"
+    ports:
+      - 5432:5432
+    volumes:
+      - postgresql-data:/var/lib/postgresql
+    networks:
+      - services-mcp
+  
+  pgadmin:
+    image: dpage/pgadmin4:9.9
+    restart: always
+    container_name: pgadmin
+    environment:
+      - "PGADMIN_DEFAULT_EMAIL=admin@admin.id"
+      - "PGADMIN_DEFAULT_PASSWORD=admin"
+    ports:
+      - 5500:80
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin/
+    networks:
+      - services-mcp
+
+networks:
+  services-mcp:
+
+volumes:
+  postgresql-data:
+  pgadmin-data:
